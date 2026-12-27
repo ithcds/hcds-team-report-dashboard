@@ -3407,7 +3407,27 @@ const INITIAL_PRODUCT_MATRICES = {
     { category: "New AI Features", name: "Bulk Multi-Image Upload Classifier", ok: null, note: "Untested / Research stage" },
     { category: "New AI Features", name: "Dynamic Treatment Sequence Diagram", ok: null, note: "Untested / Research stage" },
     { category: "New AI Features", name: "HLD Orthodontic Index Report", ok: null, note: "Untested / Research stage" },
-    { category: "New AI Features", name: "Panoramic Radiograph Auto-Segmenter", ok: null, note: "Untested / Research stage" }
+    { category: "New AI Features", name: "Panoramic Radiograph Auto-Segmenter", ok: null, note: "Untested / Research stage" },
+    { category: "Dashboard & News", name: "Doctor Dashboard & KPI Overview", ok: null, note: "Added 2026-12-27" },
+    { category: "Dashboard & News", name: "Whats New & System Announcement Banner", ok: null, note: "Added 2026-12-27" },
+    { category: "Credits & Billing", name: "Credit Balance & Usage History", ok: null, note: "Added 2026-12-27" },
+    { category: "Credits & Billing", name: "Stripe Credit Top-Up Checkout", ok: null, note: "Added 2026-12-27" },
+    { category: "Credits & Billing", name: "TimePoint & Report Credit Deduction Check", ok: null, note: "Added 2026-12-27" },
+    { category: "Doctor Settings", name: "Doctor Preferences & Analysis Standards", ok: null, note: "Added 2026-12-27" },
+    { category: "Doctor Settings", name: "Doctor Profile & Clinic Info", ok: null, note: "Added 2026-12-27" },
+    { category: "Patient & Case Actions", name: "Edit Patient Demographics", ok: null, note: "Added 2026-12-27" },
+    { category: "Patient & Case Actions", name: "Share Patient Access Control", ok: null, note: "Added 2026-12-27" },
+    { category: "Patient & Case Actions", name: "Edit / Reset / Delete TimePoint", ok: null, note: "Added 2026-12-27" },
+    { category: "Patient & Case Actions", name: "Case Audit History Log", ok: null, note: "Added 2026-12-27" },
+    { category: "Storage & AI Pipeline", name: "Azure Blob SAS Direct Upload", ok: null, note: "Added 2026-12-27" },
+    { category: "Storage & AI Pipeline", name: "Image Truncation & Quality Warning", ok: null, note: "Added 2026-12-27" },
+    { category: "Storage & AI Pipeline", name: "Parallax Toggle & Chart Viewer", ok: null, note: "Added 2026-12-27" },
+    { category: "Clinical Reporting", name: "VIP Report Service Request", ok: null, note: "Added 2026-12-27" },
+    { category: "Clinical Reporting", name: "Case Overview One-Page Summary", ok: null, note: "Added 2026-12-27" },
+    { category: "Clinical Reporting", name: "Dental Evaluation V2 & Queue Status", ok: null, note: "Added 2026-12-27" },
+    { category: "Clinical Reporting", name: "Report V2 Suite (Summary, Complexity, Arch)", ok: null, note: "Added 2026-12-27" },
+    { category: "Admin & Backend Ops", name: "Admin Dashboard (Analytics, Credit & Backend)", ok: null, note: "Added 2026-12-27" },
+    { category: "Admin & Backend Ops", name: "Backend AI Agents Health (19 Agents)", ok: null, note: "Added 2026-12-27" }
   ]
 };
 
@@ -3517,7 +3537,14 @@ const MatrixService = {
           } else if (PRODUCT_MATRICES[row.product_key] && PRODUCT_MATRICES[row.product_key][row.sub_key]) {
             list = PRODUCT_MATRICES[row.product_key][row.sub_key];
           }
-          if (list && list[row.feature_index]) {
+          if (list) {
+            if (!list[row.feature_index]) {
+              list[row.feature_index] = {
+                category: 'Additional',
+                name: row.feature_name || `Feature #${row.feature_index}`,
+                ok: null
+              };
+            }
             list[row.feature_index].ok = row.is_ok !== undefined ? row.is_ok : (row.status === 'Active' ? true : (row.status === 'Error' ? false : null));
             list[row.feature_index].error = row.error_desc || '';
             list[row.feature_index].note = row.notes || '';
